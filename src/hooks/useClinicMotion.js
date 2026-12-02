@@ -57,19 +57,6 @@ export default function useClinicMotion(ref) {
         );
       });
 
-      const galleryGrid = page.querySelector(".clinic-media-grid");
-      if (galleryGrid) {
-        gsap.fromTo(galleryGrid, { autoAlpha: 1 }, {
-          autoAlpha: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: galleryGrid,
-            start: "bottom 82%",
-            end: "bottom 18%",
-            scrub: 0.8,
-          },
-        });
-      }
     });
 
     return () => {
