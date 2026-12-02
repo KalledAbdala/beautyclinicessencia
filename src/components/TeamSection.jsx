@@ -13,8 +13,9 @@ export default function TeamSection() {
       <div className="team-grid">
         {clinic.team.map((person, index) => (
           <article className="team-card" key={person.name} data-enter>
-            <div className="team-monogram" aria-hidden="true">
-              <span>{person.initials}</span><small>0{index + 1}</small>
+            <div className="team-portrait">
+              <img src={person.photo} alt={`Retrato de ${person.name}`} loading="lazy" />
+              <span aria-hidden="true">0{index + 1}</span>
             </div>
             <small className="team-role">{person.role}</small>
             <h3>{person.name}</h3>

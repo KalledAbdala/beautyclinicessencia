@@ -16,6 +16,14 @@ function ContactSection() {
           <small>Visite a clínica</small>
           <h3>{clinic.location}</h3>
           <p>{clinic.address}</p>
+          <iframe
+            className="contact-map"
+            src={clinic.mapEmbed}
+            title={`Localização da ${clinic.name} no Google Maps`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
           <a href={clinic.map} target="_blank" rel="noreferrer">Abrir no Google Maps ↗</a>
         </article>
         <article className="contact-card">

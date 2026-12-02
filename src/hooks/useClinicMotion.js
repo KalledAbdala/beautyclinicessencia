@@ -41,6 +41,35 @@ export default function useClinicMotion(ref) {
           scrollTrigger: { trigger: element, start: "top 90%", once: true },
         });
       });
+
+      page.querySelectorAll("[data-scroll-reveal]").forEach(element => {
+        gsap.fromTo(element,
+          { autoAlpha: 0, y: 36, scale: 0.96 },
+          {
+            autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: "power2.out",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 88%",
+              toggleActions: "play none none none",
+              once: true,
+            },
+          },
+        );
+      });
+
+      const galleryGrid = page.querySelector(".clinic-media-grid");
+      if (galleryGrid) {
+        gsap.fromTo(galleryGrid, { autoAlpha: 1 }, {
+          autoAlpha: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: galleryGrid,
+            start: "bottom 82%",
+            end: "bottom 18%",
+            scrub: 0.8,
+          },
+        });
+      }
     });
 
     return () => {

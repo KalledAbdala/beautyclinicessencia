@@ -2,7 +2,9 @@ import { useRef } from "react";
 import clinic from "./data/client.js";
 import Hero from "./components/Hero.jsx";
 import TreatmentGallery from "./components/TreatmentGallery.jsx";
+import ClinicMediaSection from "./components/ClinicMediaSection.jsx";
 import ExperienceSection from "./components/ExperienceSection.jsx";
+import ReviewsSection from "./components/ReviewsSection.jsx";
 import TeamSection from "./components/TeamSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import useClinicMotion from "./hooks/useClinicMotion.js";
@@ -11,8 +13,7 @@ import "./styles/global.css";
 function Brand({ footer = false }) {
   return (
     <a className={`brand ${footer ? "brand-footer" : ""}`} href="#inicio" aria-label={`${clinic.name}, início`}>
-      <span className="brand-mark" aria-hidden="true">e</span>
-      <span className="brand-type"><strong>essência</strong><small>BEAUTY CLINIC</small></span>
+      <img className="brand-logo" src={clinic.logo} alt="" />
     </a>
   );
 }
@@ -23,7 +24,9 @@ function Header() {
       <Brand />
       <nav aria-label="Menu principal">
         <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
         <a href="#experiencia">A Essência</a>
+        <a href="#avaliacoes">Avaliações</a>
         <a href="#equipe">Equipe</a>
         <a href="#contato">Contato</a>
       </nav>
@@ -44,7 +47,7 @@ function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} {clinic.name}</span>
-        <span>Uma apresentação inicial · conteúdo e imagens sujeitos à aprovação da clínica.</span>
+        <span>Uma apresentação inicial · conteúdo sujeito à aprovação da clínica.</span>
       </div>
     </footer>
   );
@@ -59,7 +62,9 @@ export default function App() {
       <main>
         <Hero />
         <TreatmentGallery treatments={clinic.services} />
+        <ClinicMediaSection />
         <ExperienceSection />
+        <ReviewsSection />
         <TeamSection />
         <ContactSection />
       </main>

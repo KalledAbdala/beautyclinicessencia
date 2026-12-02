@@ -38,7 +38,7 @@ export default function Hero() {
       <div className="hero-art" onPointerMove={followPointer} onPointerLeave={resetPointer} onPointerCancel={resetPointer}>
         <div className="hero-sun" aria-hidden="true" />
         <div className="hero-photo">
-          <img src={clinic.hero} alt="Imagem ilustrativa de um cuidado facial" fetchPriority="high" />
+          <img src={clinic.hero} alt="Equipe da Essência Beauty Clinic reunida no espaço da clínica" fetchPriority="high" />
         </div>
         <div className="hero-note"><span>ESSÊNCIA</span><small>cuidado com alma</small></div>
         <div className="hero-caption"><span>BELEZA COM PROPÓSITO</span><span>VOTORANTIM · SP</span></div>

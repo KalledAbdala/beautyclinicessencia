@@ -44,10 +44,9 @@ export default function TreatmentGallery({ treatments }) {
   }
 
   return (
-    <section id="servicos" ref={section} className="care-section" style={{ "--steps": last }} aria-labelledby="care-title">
+    <section id="servicos" ref={section} className="care-section" style={{ "--steps": last }} aria-label="Serviços da clínica">
       <div className="care-screen">
         <div className="gallery-heading">
-          <div><small>O que fazemos</small><h2 id="care-title">Um cuidado para cada essência.</h2></div>
           <div className="gallery-controls">
             <span>0{active + 1} / 0{treatments.length}</span>
             <button aria-label="Serviço anterior" disabled={active === 0} onClick={() => goTo(active - 1)}>←</button>
