@@ -1,0 +1,68 @@
+html:has(.care-section) { scrollbar-width: none; }
+html:has(.care-section)::-webkit-scrollbar { display: none; }
+.care-section {
+  --travel: 0;
+  --bar: calc(var(--header-offset, 6rem) - 8px);
+  --screen: calc(100dvh - var(--bar));
+  height: calc(var(--screen) + var(--steps) * 100vw);
+  background: var(--forest);
+  color: var(--paper);
+}
+.care-screen { position: sticky; top: var(--bar); height: var(--screen); overflow: clip; isolation: isolate; }
+.gallery-heading {
+  position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: end; justify-content: space-between; gap: 20px;
+  padding: clamp(18px,3.2vw,48px) clamp(22px,7vw,112px);
+  background: linear-gradient(#202e27e8,transparent);
+}
+.gallery-heading small { color: #e7d1ad; }
+.gallery-heading h2 { margin: 8px 0 0; max-width: 12ch; font-size: clamp(2rem,4.4vw,4.6rem); line-height: .98; letter-spacing: -.04em; }
+.gallery-controls { display: flex; align-items: center; gap: 9px; }
+.gallery-controls > span { margin-right: 10px; font-size: .72rem; letter-spacing: .12em; }
+.gallery-controls button {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffffaa;
+  border-radius: 50%; color: white; background: #25392f99; cursor: pointer; font-size: 1.1rem;
+}
+.gallery-controls button:disabled { opacity: .4; cursor: default; }
+.care-track { display: flex; height: 100%; transform: translate3d(calc(-100% * var(--steps) * var(--travel)),0,0); }
+.service-slide {
+  flex: 0 0 100%; min-width: 0; height: 100%; position: relative; isolation: isolate;
+  display: flex; align-items: end; padding: clamp(24px,7vw,112px);
+}
+.service-slide > img { position: absolute; z-index: -3; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.slide-shade { position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg,#202b25ed 0%,#202b25b8 43%,#202b2540 78%),linear-gradient(0deg,#202b2588,transparent 60%); }
+.service-copy { max-width: 670px; position: relative; z-index: 1; }
+.service-copy > small { color: #e6d1ae; letter-spacing: .18em; text-transform: uppercase; font-size: .7rem; }
+.service-copy h3 { margin: 12px 0 14px; max-width: 9ch; font-size: clamp(3.1rem,7.4vw,7.2rem); line-height: .9; letter-spacing: -.055em; }
+.service-copy > p { max-width: 48ch; color: #f4ece2; font-size: clamp(.95rem,1.35vw,1.15rem); }
+.service-professional { display: block; margin-top: 17px; font-size: .75rem; color: #ebd8bf; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+.service-tags span { border: 1px solid #ffffff8a; border-radius: 99px; padding: 5px 10px; font-size: .65rem; }
+.service-copy .button { min-height: 44px; padding: 10px 15px; font-size: .75rem; }
+.service-instagram { display: inline-block; margin-left: 18px; color: #fff8ef; font-size: .75rem; }
+.slide-number { position: absolute; right: clamp(22px,7vw,112px); bottom: clamp(22px,4vw,55px); font: italic 1.15rem Georgia,serif; color: #f1dfc8; }
+@media (prefers-reduced-motion:no-preference) {
+  .service-slide {
+    --offset: calc(var(--slide-index) - var(--travel) * var(--steps));
+    --distance: max(var(--offset),calc(-1 * var(--offset)));
+    opacity: clamp(0,calc(1.25 - var(--distance) * 1.25),1);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .care-section,.care-screen,.care-track { height: auto; }
+  .care-screen,.gallery-heading { position: relative; top: auto; }
+  .care-track { display: block; transform: none; }
+  .service-slide { min-height: 72svh; }
+  .gallery-controls { display: none; }
+  html:has(.care-section) { scrollbar-width: auto; }
+  html:has(.care-section)::-webkit-scrollbar { display: initial; }
+}
+@media(max-width:650px) {
+  .care-section { --bar: calc(var(--header-offset,5rem) - 8px); }
+  .gallery-heading { align-items: start; flex-direction: column; }
+  .gallery-controls { align-self: end; }
+  .gallery-controls > span { display: none; }
+  .service-slide { padding: 24px 22px 62px; align-items: end; }
+  .service-copy h3 { font-size: clamp(3rem,13vw,5rem); }
+  .service-instagram { display: block; margin: 13px 0 0; }
+  .slide-number { bottom: 22px; right: 24px; }
+}
